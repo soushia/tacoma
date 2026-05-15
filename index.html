@@ -7,7 +7,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
     --ink: #0e0e0e;
     --paper: #f7f4ef;
@@ -20,306 +19,105 @@
     --serif: 'Playfair Display', Georgia, serif;
     --sans: 'DM Sans', system-ui, sans-serif;
   }
-
   html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
 
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
+  header { border-bottom: 1px solid var(--rule); padding: 2rem 2rem 1.5rem; display: flex; justify-content: space-between; align-items: flex-end; animation: fadeUp 0.6s ease both; }
+  .header-left .eyebrow { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); font-weight: 500; margin-bottom: 4px; }
+  .header-left h1 { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
+  .header-right { text-align: right; font-size: 12px; color: rgba(14,14,14,0.45); line-height: 1.5; }
 
-  /* HEADER */
-  header {
-    border-bottom: 1px solid var(--rule);
-    padding: 2rem 2rem 1.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    animation: fadeUp 0.6s ease both;
-  }
-
-  .header-left .eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--amber);
-    font-weight: 500;
-    margin-bottom: 4px;
-  }
-
-  .header-left h1 {
-    font-family: var(--serif);
-    font-size: clamp(1.6rem, 4vw, 2.4rem);
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-
-  .header-right {
-    text-align: right;
-    font-size: 12px;
-    color: rgba(14,14,14,0.45);
-    line-height: 1.5;
-  }
-
-  /* HERO STAT ROW */
-  .hero {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-bottom: 1px solid var(--rule);
-    animation: fadeUp 0.6s 0.1s ease both;
-  }
-
-  .hero-stat {
-    padding: 2rem;
-    border-right: 1px solid var(--rule);
-  }
+  .hero { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-stat { padding: 2rem; border-right: 1px solid var(--rule); }
   .hero-stat:last-child { border-right: none; }
-
-  .hero-stat .stat-label {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(14,14,14,0.45);
-    margin-bottom: 6px;
-  }
-
-  .hero-stat .stat-value {
-    font-family: var(--serif);
-    font-size: clamp(1.4rem, 3.5vw, 2rem);
-    font-weight: 700;
-    line-height: 1;
-  }
-
+  .hero-stat .stat-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(14,14,14,0.45); margin-bottom: 6px; }
+  .hero-stat .stat-value { font-family: var(--serif); font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 700; line-height: 1; }
   .hero-stat .stat-value.green { color: var(--green); }
-  .hero-stat .stat-value.amber { color: var(--amber); }
+  .hero-stat .stat-sub { font-size: 12px; color: rgba(14,14,14,0.45); margin-top: 4px; }
 
-  .hero-stat .stat-sub {
-    font-size: 12px;
-    color: rgba(14,14,14,0.45);
-    margin-top: 4px;
-  }
-
-  /* MAIN CONTENT */
   main { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
 
-  /* SECTION */
-  .section {
-    padding: 3rem 0;
-    border-bottom: 1px solid var(--rule);
-    animation: fadeUp 0.6s ease both;
-  }
-
+  .section { padding: 3rem 0; border-bottom: 1px solid var(--rule); animation: fadeUp 0.6s ease both; }
   .section:last-child { border-bottom: none; }
+  .section-number { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(14,14,14,0.3); margin-bottom: 0.5rem; }
+  .section-title { font-family: var(--serif); font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700; margin-bottom: 1.5rem; line-height: 1.2; }
 
-  .section-number {
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(14,14,14,0.3);
-    margin-bottom: 0.5rem;
-  }
-
-  .section-title {
-    font-family: var(--serif);
-    font-size: clamp(1.3rem, 3vw, 1.8rem);
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    line-height: 1.2;
-  }
-
-  /* COMPARISON TABLE */
-  .compare-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--rule);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    overflow: hidden;
-    margin-bottom: 1.5rem;
-  }
-
-  .compare-col {
-    background: var(--paper);
-    padding: 1.5rem;
-  }
-
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem; }
+  .compare-col { background: var(--paper); padding: 1.5rem; }
   .compare-col.winner { background: var(--green-light); }
-
-  .compare-col-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .compare-col-title {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: 1rem;
-  }
-
-  .badge {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 3px 10px;
-    border-radius: 100px;
-  }
-
+  .compare-col-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--rule); }
+  .compare-col-title { font-family: var(--serif); font-weight: 700; font-size: 1rem; }
+  .badge { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; }
   .badge-green { background: var(--green); color: #fff; }
   .badge-muted { background: var(--cream); color: rgba(14,14,14,0.45); }
-
-  .compare-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 7px 0;
-    border-bottom: 1px solid var(--rule);
-    font-size: 13px;
-    gap: 8px;
-  }
-
+  .compare-row { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 13px; gap: 8px; }
   .compare-row:last-child { border-bottom: none; }
   .compare-row-label { color: rgba(14,14,14,0.55); flex-shrink: 0; }
   .compare-row-value { font-weight: 500; text-align: right; }
   .compare-row-value.positive { color: var(--green); }
   .compare-row-value.negative { color: var(--amber); }
 
-  /* DEAL BREAKDOWN */
-  .deal-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-  }
-
+  .deal-table { width: 100%; border-collapse: collapse; font-size: 14px; }
   .deal-table tr { border-bottom: 1px solid var(--rule); }
   .deal-table tr:last-child { border-bottom: none; }
   .deal-table td { padding: 10px 0; }
   .deal-table td:last-child { text-align: right; font-weight: 500; }
   .deal-table .subtotal td { font-weight: 500; background: var(--cream); padding: 10px 12px; }
-  .deal-table .total td {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: 1rem;
-    padding-top: 14px;
-  }
+  .deal-table .total td { font-family: var(--serif); font-weight: 700; font-size: 1rem; padding-top: 14px; }
   .deal-table .total td:last-child { color: var(--green); }
 
-  /* BAR CHART */
   .bar-section { margin: 1.5rem 0; }
   .bar-item { margin-bottom: 1rem; }
   .bar-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
   .bar-label { color: rgba(14,14,14,0.6); }
   .bar-amount { font-weight: 500; }
   .bar-track { height: 6px; background: var(--cream); border-radius: 3px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+  .bar-fill { height: 100%; border-radius: 3px; }
   .bar-fill.green { background: var(--green); }
   .bar-fill.amber { background: var(--amber); }
 
-  /* BULLET POINTS */
   .reasons { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .reasons li {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    font-size: 14px;
-    line-height: 1.55;
-  }
+  .reasons li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.55; }
+  .reasons li .icon { width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
 
-  .reasons li .icon {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--green);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 700;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
+  .cost-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 1.5rem; }
+  .cost-table th { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(14,14,14,0.4); font-weight: 500; padding: 0 8px 10px 0; text-align: left; border-bottom: 1px solid var(--rule); }
+  .cost-table th:not(:first-child) { text-align: right; }
+  .cost-table td { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .cost-table td:not(:first-child) { text-align: right; font-weight: 500; }
+  .cost-table .total-row td { font-family: var(--serif); font-weight: 700; font-size: 0.95rem; padding-top: 14px; border-bottom: none; }
+  .saving { color: var(--green); }
+  .expensive { color: var(--amber); }
+  .cost-note { font-size: 11px; color: rgba(14,14,14,0.4); margin-top: -0.5rem; margin-bottom: 1.5rem; line-height: 1.5; }
 
-  /* FINAL NOTE */
-  .final-note {
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: 12px;
-    padding: 2.5rem;
-    margin-top: 2rem;
-  }
+  .highlight-box { background: var(--green-light); border-left: 3px solid var(--green); border-radius: 6px; padding: 1rem 1.25rem; font-size: 13px; line-height: 1.7; margin-bottom: 1rem; }
+  .highlight-box strong { color: var(--green); }
+  .warning-box { background: var(--amber-light); border-left: 3px solid var(--amber); border-radius: 6px; padding: 1rem 1.25rem; font-size: 13px; line-height: 1.7; margin-bottom: 1rem; }
+  .warning-box strong { color: var(--amber); }
 
-  .final-note .note-eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(247,244,239,0.45);
-    margin-bottom: 0.75rem;
-  }
+  .tire-callout { background: var(--ink); color: var(--paper); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .tire-callout .tc-label { font-size: 12px; color: rgba(247,244,239,0.5); margin-bottom: 4px; }
+  .tire-callout .tc-value { font-family: var(--serif); font-size: 2rem; font-weight: 700; color: #fff; }
+  .tire-callout .tc-sub { font-size: 12px; color: rgba(247,244,239,0.5); margin-top: 3px; max-width: 300px; }
 
-  .final-note .note-title {
-    font-family: var(--serif);
-    font-size: clamp(1.2rem, 3vw, 1.6rem);
-    font-weight: 700;
-    margin-bottom: 1rem;
-    line-height: 1.25;
-    color: #fff;
-  }
+  .final-note { background: var(--ink); color: var(--paper); border-radius: 12px; padding: 2.5rem; margin-top: 2rem; }
+  .final-note .note-eyebrow { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(247,244,239,0.45); margin-bottom: 0.75rem; }
+  .final-note .note-title { font-family: var(--serif); font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 700; margin-bottom: 1rem; line-height: 1.25; color: #fff; }
+  .final-note .note-body { font-size: 14px; line-height: 1.8; color: rgba(247,244,239,0.75); margin-bottom: 1.25rem; }
+  .final-note .commitment { background: rgba(247,244,239,0.07); border: 1px solid rgba(247,244,239,0.15); border-left: 3px solid #5DCAA5; border-radius: 6px; padding: 1rem 1.25rem; font-size: 14px; color: rgba(247,244,239,0.9); line-height: 1.7; }
+  .final-note .commitment strong { color: #5DCAA5; font-weight: 500; }
 
-  .final-note .note-body {
-    font-size: 14px;
-    line-height: 1.8;
-    color: rgba(247,244,239,0.75);
-    margin-bottom: 1.25rem;
-  }
+  footer { text-align: center; padding: 2rem; font-size: 12px; color: rgba(14,14,14,0.3); border-top: 1px solid var(--rule); letter-spacing: 0.04em; }
 
-  .final-note .commitment {
-    background: rgba(247,244,239,0.07);
-    border: 1px solid rgba(247,244,239,0.15);
-    border-left: 3px solid #5DCAA5;
-    border-radius: 6px;
-    padding: 1rem 1.25rem;
-    font-size: 14px;
-    color: rgba(247,244,239,0.9);
-    line-height: 1.7;
-  }
-
-  .final-note .commitment strong {
-    color: #5DCAA5;
-    font-weight: 500;
-  }
-
-  /* FOOTER */
-  footer {
-    text-align: center;
-    padding: 2rem;
-    font-size: 12px;
-    color: rgba(14,14,14,0.3);
-    border-top: 1px solid var(--rule);
-    letter-spacing: 0.04em;
-  }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .section:nth-child(1) { animation-delay: 0.15s; }
-  .section:nth-child(2) { animation-delay: 0.25s; }
-  .section:nth-child(3) { animation-delay: 0.35s; }
-  .section:nth-child(4) { animation-delay: 0.45s; }
-  .section:nth-child(5) { animation-delay: 0.55s; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .section:nth-child(1) { animation-delay: 0.1s; }
+  .section:nth-child(2) { animation-delay: 0.2s; }
+  .section:nth-child(3) { animation-delay: 0.3s; }
+  .section:nth-child(4) { animation-delay: 0.4s; }
+  .section:nth-child(5) { animation-delay: 0.5s; }
+  .section:nth-child(6) { animation-delay: 0.55s; }
+  .section:nth-child(7) { animation-delay: 0.6s; }
+  .section:nth-child(8) { animation-delay: 0.65s; }
 
   @media (max-width: 600px) {
     header { flex-direction: column; gap: 1rem; align-items: flex-start; }
@@ -328,6 +126,8 @@
     .hero-stat { border-right: none; border-bottom: 1px solid var(--rule); }
     .hero-stat:last-child { border-bottom: none; }
     .compare-grid { grid-template-columns: 1fr; }
+    .cost-table { font-size: 11px; }
+    .tire-callout { flex-direction: column; }
   }
 </style>
 </head>
@@ -347,14 +147,14 @@
 
 <div class="hero">
   <div class="hero-stat">
-    <div class="stat-label">Monthly payment</div>
+    <div class="stat-label">Effective monthly cost</div>
     <div class="stat-value green">$899</div>
-    <div class="stat-sub">After insurance savings</div>
+    <div class="stat-sub">After $500/yr insurance savings</div>
   </div>
   <div class="hero-stat">
-    <div class="stat-label">Net cost over 5 years</div>
-    <div class="stat-value green">~$6,400</div>
-    <div class="stat-sub">vs. $14,000 keeping Lexus</div>
+    <div class="stat-label">Total 5-yr running savings</div>
+    <div class="stat-value green">~$13,300</div>
+    <div class="stat-sub">Fuel + tires + maintenance + insurance</div>
   </div>
   <div class="hero-stat">
     <div class="stat-label">Truck value in 2031</div>
@@ -365,159 +165,220 @@
 
 <main>
 
-  <!-- SECTION 1: THE DEAL -->
+  <!-- SECTION 1 -->
   <div class="section">
     <div class="section-number">Section 01</div>
     <div class="section-title">The deal structure</div>
     <table class="deal-table">
       <tr><td>Tacoma TRD Pro MSRP</td><td>$66,204</td></tr>
-      <tr><td>Negotiated discount</td><td style="color: var(--green);">− $2,000</td></tr>
+      <tr><td>Negotiated discount</td><td style="color:var(--green);">− $2,000</td></tr>
       <tr><td>Fees</td><td>+ $1,088</td></tr>
       <tr><td>Taxes</td><td>+ $4,987</td></tr>
       <tr class="subtotal"><td>Out-the-door total</td><td>$70,280</td></tr>
       <tr><td>IS350 private sale</td><td>$44,000</td></tr>
-      <tr><td>Lexus loan payoff</td><td style="color: var(--amber);">− $24,770</td></tr>
-      <tr><td>Cash equity applied</td><td style="color: var(--green);">− $19,230</td></tr>
+      <tr><td>Lexus loan payoff</td><td style="color:var(--amber);">− $24,770</td></tr>
+      <tr><td>Cash equity applied</td><td style="color:var(--green);">− $19,230</td></tr>
       <tr class="total"><td>Amount financed</td><td>$51,050</td></tr>
     </table>
-    <div style="margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--green-light); border-radius: 8px; font-size: 13px; border-left: 3px solid var(--green);">
-      <strong style="color: var(--green);">At 4% APR over 60 months</strong> — monthly payment of <strong style="color: var(--green);">$941</strong>, total interest paid: <strong>$5,393</strong>. After annual insurance savings of $500, effective monthly cost is <strong style="color: var(--green);">$899</strong>.
+    <div class="highlight-box" style="margin-top:1.5rem;">
+      <strong>At 4% APR / 60 months</strong> — monthly payment of <strong>$941</strong>, total interest: <strong>$5,393</strong>. After annual insurance savings of $500/yr, effective monthly cost is <strong>$899</strong>.
     </div>
   </div>
 
-  <!-- SECTION 2: 5 YEAR COMPARISON -->
+  <!-- SECTION 2: TIRE COST -->
   <div class="section">
     <div class="section-number">Section 02</div>
-    <div class="section-title">5-year cost comparison</div>
+    <div class="section-title">The tire problem — $3,360 in 19,000 miles</div>
 
+    <div class="tire-callout">
+      <div>
+        <div class="tc-label">Already spent on PS4S tires in 19,000 miles</div>
+        <div class="tc-value">$3,360</div>
+      </div>
+      <div class="tc-sub">2 full sets × 4 tires × $420/tire — replaced twice before 20k miles. A third set is already due.</div>
+    </div>
+
+    <div class="warning-box">
+      <strong>Michelin Pilot Sport 4S</strong> is an ultra-high-performance summer tire engineered for sports cars — not daily driving. On an IS350 in SoCal, they wear down every 8,000–10,000 miles. At $420/tire, that's <strong>$1,680 every ~9,000 miles</strong>, or roughly <strong>$5,600 per 30,000 miles</strong> just in tires.
+    </div>
+
+    <div class="highlight-box">
+      <strong>The Tacoma TRD Pro</strong> comes on Falken Wildpeak all-terrain tires — purpose-built, rated 50,000–60,000 miles, and roughly <strong>$200–$250/tire</strong> to replace. Over 30,000 miles you'd likely need zero replacements. When you do replace, cost is half.
+    </div>
+
+    <table class="cost-table">
+      <thead>
+        <tr><th>Tire scenario</th><th>Cost per set</th><th>Sets / 30k mi</th><th>30k mile cost</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>IS350 — Michelin PS4S</td><td class="expensive">$1,680</td><td class="expensive">~3 sets</td><td class="expensive">~$5,040</td></tr>
+        <tr><td>Tacoma TRD Pro — Falken AT</td><td class="saving">$960</td><td class="saving">0–1 sets</td><td class="saving">~$0–960</td></tr>
+        <tr class="total-row"><td colspan="3">Tire savings over 30,000 miles</td><td class="saving">~$4,000+</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 3: FUEL -->
+  <div class="section">
+    <div class="section-number">Section 03</div>
+    <div class="section-title">Fuel savings — hybrid vs. V6 premium</div>
+    <p style="font-size:14px; color:rgba(14,14,14,0.65); margin-bottom:1.5rem; line-height:1.7;">
+      The IS350's 3.5L V6 requires premium fuel (91 octane) and averages ~19 MPG in SoCal real-world driving. The Tacoma's i-FORCE MAX hybrid runs on regular (87 octane) and averages 22–23 MPG combined. At 15,000 miles/year, this gap costs you over $1,000 annually.
+    </p>
+    <table class="cost-table">
+      <thead>
+        <tr><th>Item</th><th>IS350</th><th>Tacoma TRD Pro</th><th>Annual saving</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Fuel type required</td><td class="expensive">Premium 91</td><td class="saving">Regular 87</td><td class="saving">~$0.40/gal cheaper</td></tr>
+        <tr><td>Real-world MPG</td><td class="expensive">~19 MPG</td><td class="saving">~22 MPG</td><td>—</td></tr>
+        <tr><td>Gallons/yr (15k mi)</td><td class="expensive">~789 gal</td><td class="saving">~682 gal</td><td class="saving">107 fewer gallons</td></tr>
+        <tr><td>Annual fuel cost</td><td class="expensive">~$4,500</td><td class="saving">~$3,500</td><td class="saving">~$1,000/yr</td></tr>
+        <tr class="total-row"><td colspan="3">Fuel savings over 5 years</td><td class="saving">~$5,000</td></tr>
+      </tbody>
+    </table>
+    <p class="cost-note">Assumes premium ~$5.70/gal and regular ~$5.30/gal (SoCal average, May 2026). Actual results will vary.</p>
+  </div>
+
+  <!-- SECTION 4: MAINTENANCE -->
+  <div class="section">
+    <div class="section-number">Section 04</div>
+    <div class="section-title">Maintenance — Toyota truck vs. Lexus luxury</div>
+    <p style="font-size:14px; color:rgba(14,14,14,0.65); margin-bottom:1.5rem; line-height:1.7;">
+      Every service visit on a Lexus carries a luxury brand premium — higher labor rates, higher parts costs, and longer service intervals that still cost more per visit. The Tacoma is a Toyota truck with a hybrid system known for 200,000+ mile reliability at a fraction of the cost. The hybrid's regenerative braking also reduces brake wear significantly.
+    </p>
+    <table class="cost-table">
+      <thead>
+        <tr><th>Service item</th><th>IS350 cost</th><th>Tacoma cost</th><th>Saving</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Oil change (full synthetic)</td><td class="expensive">~$180–220</td><td class="saving">~$100–130</td><td class="saving">~$90/visit</td></tr>
+        <tr><td>Front brake pads</td><td class="expensive">~$500–700</td><td class="saving">~$250–350</td><td class="saving">~$250/axle</td></tr>
+        <tr><td>Air filter</td><td class="expensive">~$80–120</td><td class="saving">~$40–60</td><td class="saving">~$50</td></tr>
+        <tr><td>Hybrid regen braking bonus</td><td>—</td><td class="saving">Extended pad life</td><td class="saving">Fewer brake jobs</td></tr>
+        <tr><td>5-yr scheduled maintenance</td><td class="expensive">~$3,500–4,500</td><td class="saving">~$1,800–2,500</td><td class="saving">~$1,500–2,000</td></tr>
+        <tr class="total-row"><td colspan="3">Maintenance savings over 5 years</td><td class="saving">~$1,800</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 5: TOTAL RUNNING COSTS -->
+  <div class="section">
+    <div class="section-number">Section 05</div>
+    <div class="section-title">Total 5-year running cost summary</div>
+
+    <table class="cost-table">
+      <thead>
+        <tr><th>Cost category</th><th>IS350 (5yr)</th><th>Tacoma (5yr)</th><th>Tacoma saves</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Insurance</td><td class="expensive">Baseline</td><td class="saving">− $2,500</td><td class="saving">$2,500</td></tr>
+        <tr><td>Fuel</td><td class="expensive">~$22,500</td><td class="saving">~$17,500</td><td class="saving">~$5,000</td></tr>
+        <tr><td>Tires</td><td class="expensive">~$5,040+</td><td class="saving">~$960</td><td class="saving">~$4,000+</td></tr>
+        <tr><td>Maintenance</td><td class="expensive">~$4,000</td><td class="saving">~$2,200</td><td class="saving">~$1,800</td></tr>
+        <tr class="total-row"><td colspan="3">Total 5-year running cost savings</td><td class="saving">~$13,300</td></tr>
+      </tbody>
+    </table>
+
+    <div class="bar-section">
+      <div class="bar-item">
+        <div class="bar-meta">
+          <span class="bar-label">Tacoma — total 5yr running costs</span>
+          <span class="bar-amount" style="color:var(--green);">~$23,160</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill green" style="width:63%;"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta">
+          <span class="bar-label">IS350 — total 5yr running costs</span>
+          <span class="bar-amount" style="color:var(--amber);">~$36,540</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill amber" style="width:100%;"></div></div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      Factoring in <strong>fuel, tires, maintenance, and insurance</strong> — the Tacoma costs approximately <strong>$13,300 less to run over 5 years</strong> than keeping the IS350. The IS350's lower loan payment is entirely erased by its higher operating costs.
+    </div>
+  </div>
+
+  <!-- SECTION 6: FULL COMPARISON -->
+  <div class="section">
+    <div class="section-number">Section 06</div>
+    <div class="section-title">Full 5-year ownership picture</div>
     <div class="compare-grid">
       <div class="compare-col winner">
         <div class="compare-col-header">
           <div class="compare-col-title">Tacoma TRD Pro</div>
           <span class="badge badge-green">Recommended</span>
         </div>
-        <div class="compare-row"><span class="compare-row-label">Total paid</span><span class="compare-row-value">$56,443</span></div>
-        <div class="compare-row"><span class="compare-row-label">Insurance savings</span><span class="compare-row-value positive">− $2,500</span></div>
+        <div class="compare-row"><span class="compare-row-label">Loan payments</span><span class="compare-row-value">$56,443</span></div>
+        <div class="compare-row"><span class="compare-row-label">Running costs</span><span class="compare-row-value positive">~$23,160</span></div>
+        <div class="compare-row"><span class="compare-row-label">Total spent</span><span class="compare-row-value">~$79,600</span></div>
         <div class="compare-row"><span class="compare-row-label">Vehicle value 2031</span><span class="compare-row-value positive">~$50,000</span></div>
-        <div class="compare-row"><span class="compare-row-label">Depreciation rate</span><span class="compare-row-value positive">22%</span></div>
-        <div class="compare-row"><span class="compare-row-label">Net cost of ownership</span><span class="compare-row-value positive">~$6,400</span></div>
+        <div class="compare-row"><span class="compare-row-label">Net cost of ownership</span><span class="compare-row-value positive">~$29,600</span></div>
       </div>
       <div class="compare-col">
         <div class="compare-col-header">
           <div class="compare-col-title">Keep IS350</div>
           <span class="badge badge-muted">Less efficient</span>
         </div>
-        <div class="compare-row"><span class="compare-row-label">Total paid</span><span class="compare-row-value">$23,863</span></div>
-        <div class="compare-row"><span class="compare-row-label">Insurance savings</span><span class="compare-row-value">—</span></div>
+        <div class="compare-row"><span class="compare-row-label">Loan payments</span><span class="compare-row-value">$23,863</span></div>
+        <div class="compare-row"><span class="compare-row-label">Running costs</span><span class="compare-row-value negative">~$36,540</span></div>
+        <div class="compare-row"><span class="compare-row-label">Total spent</span><span class="compare-row-value">~$60,400</span></div>
         <div class="compare-row"><span class="compare-row-label">Vehicle value 2031</span><span class="compare-row-value negative">~$30,000</span></div>
-        <div class="compare-row"><span class="compare-row-label">Depreciation rate</span><span class="compare-row-value negative">32%</span></div>
-        <div class="compare-row"><span class="compare-row-label">Net cost of ownership</span><span class="compare-row-value negative">~$14,000</span></div>
+        <div class="compare-row"><span class="compare-row-label">Net cost of ownership</span><span class="compare-row-value negative">~$30,400</span></div>
       </div>
     </div>
-
-    <div class="bar-section">
-      <div class="bar-item">
-        <div class="bar-meta">
-          <span class="bar-label">Tacoma — net cost of ownership</span>
-          <span class="bar-amount" style="color: var(--green);">~$6,400</span>
-        </div>
-        <div class="bar-track"><div class="bar-fill green" style="width: 46%;"></div></div>
-      </div>
-      <div class="bar-item">
-        <div class="bar-meta">
-          <span class="bar-label">IS350 — net cost of ownership</span>
-          <span class="bar-amount" style="color: var(--amber);">~$14,000</span>
-        </div>
-        <div class="bar-track"><div class="bar-fill amber" style="width: 100%;"></div></div>
-      </div>
-    </div>
-
-    <p style="font-size: 13px; color: rgba(14,14,14,0.5); margin-top: 0.5rem;">
-      The Tacoma costs <strong style="color: var(--ink);">$7,600 less to own over 5 years</strong> than keeping the Lexus — driven entirely by superior resale value retention.
-    </p>
+    <p style="font-size:13px; color:rgba(14,14,14,0.5);">When total cost of ownership is calculated — loan payments, fuel, tires, maintenance, and insurance — the gap between both options nearly disappears. The Tacoma delivers a <strong style="color:var(--ink);">far superior vehicle, more equity, and lower running costs</strong> for roughly the same 5-year net spend.</p>
   </div>
 
-  <!-- SECTION 3: WHY THE TACOMA -->
+  <!-- SECTION 7: WHY THE TACOMA -->
   <div class="section">
-    <div class="section-number">Section 03</div>
+    <div class="section-number">Section 07</div>
     <div class="section-title">Why the Tacoma TRD Pro is the right move</div>
     <ul class="reasons">
       <li>
         <div class="icon">1</div>
-        <div><strong>Best resale value in its class.</strong> The Tacoma depreciates only 22% over 5 years — versus 32% for the Lexus IS350 and up to 45% for competitors like the Chevy Colorado. That's real money protected.</div>
+        <div><strong>The IS350's tire costs are a serious ongoing problem.</strong> $3,360 spent on PS4S tires in under 20,000 miles — that's $0.18/mile just in tires. The Tacoma's all-terrain tires last 3× longer at half the cost.</div>
       </li>
       <li>
         <div class="icon">2</div>
-        <div><strong>Road & Track's top off-road pick.</strong> In a head-to-head against the Ford Ranger Raptor and Chevy Colorado ZR2 Bison, the TRD Pro came out on top — praised for its capability both on and off road.</div>
+        <div><strong>The hybrid saves ~$1,000/year in fuel.</strong> Regular gas at 22–23 MPG vs. premium-only V6 at ~19 MPG. Over 5 years: $5,000 back in pocket.</div>
       </li>
       <li>
         <div class="icon">3</div>
-        <div><strong>Insurance actually goes down.</strong> Switching from the IS350 to the Tacoma saves approximately $500/year in premiums — trucks statistically have fewer incidents and lower repair costs than luxury performance sedans.</div>
+        <div><strong>Maintenance is significantly cheaper.</strong> Toyota truck vs. Lexus luxury service — oil changes, brakes, and scheduled work run 40–50% less. Hybrid regenerative braking means fewer brake jobs too.</div>
       </li>
       <li>
         <div class="icon">4</div>
-        <div><strong>Minimal interest cost.</strong> At 4% APR over 60 months, total interest paid is only $5,393 on a $66,000 vehicle — one of the more efficient financing scenarios in this price range.</div>
+        <div><strong>Insurance drops $500/year.</strong> Trucks carry lower risk profiles than performance luxury sedans — lower accident rates and repair costs mean cheaper premiums.</div>
       </li>
       <li>
         <div class="icon">5</div>
-        <div><strong>Paid off in 5 years, free and clear.</strong> In 2031 the truck is fully owned with ~$50,000 in equity. Strong position to sell, trade, or simply keep a fully paid asset.</div>
+        <div><strong>Best resale value in its class.</strong> 22% depreciation over 5 years vs. 32% for the IS350. The truck is worth ~$50,000 in 2031 — fully paid off with strong equity.</div>
       </li>
       <li>
         <div class="icon">6</div>
-        <div><strong>Positive equity going in.</strong> The IS350 private sale at $44,000 covers the $24,770 payoff and generates $19,230 in equity — applied directly to the Tacoma. No negative equity rollover.</div>
+        <div><strong>Road & Track's top off-road pick.</strong> Beat the Ford Ranger Raptor and Chevy Colorado ZR2 Bison in a head-to-head comparison. The TRD Pro is the most capable and complete package in the segment.</div>
       </li>
     </ul>
   </div>
 
-  <!-- SECTION 4: THE VEHICLE -->
-  <div class="section">
-    <div class="section-number">Section 04</div>
-    <div class="section-title">What's included in the TRD Pro</div>
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-      <div style="background: var(--cream); border-radius: 8px; padding: 0.85rem 1rem; font-size: 13px;">
-        <div style="font-weight: 500; margin-bottom: 2px;">i-FORCE MAX Hybrid</div>
-        <div style="color: rgba(14,14,14,0.5);">326 hp hybrid powertrain</div>
-      </div>
-      <div style="background: var(--cream); border-radius: 8px; padding: 0.85rem 1rem; font-size: 13px;">
-        <div style="font-weight: 500; margin-bottom: 2px;">FOX QS3 Shocks</div>
-        <div style="color: rgba(14,14,14,0.5);">Adjustable compression damping</div>
-      </div>
-      <div style="background: var(--cream); border-radius: 8px; padding: 0.85rem 1rem; font-size: 13px;">
-        <div style="font-weight: 500; margin-bottom: 2px;">Locking Rear Differential</div>
-        <div style="color: rgba(14,14,14,0.5);">Rock crawling capability</div>
-      </div>
-      <div style="background: var(--cream); border-radius: 8px; padding: 0.85rem 1rem; font-size: 13px;">
-        <div style="font-weight: 500; margin-bottom: 2px;">IsoDynamic Seats</div>
-        <div style="color: rgba(14,14,14,0.5);">Shock-absorbing off-road seats</div>
-      </div>
-      <div style="background: var(--cream); border-radius: 8px; padding: 0.85rem 1rem; font-size: 13px;">
-        <div style="font-weight: 500; margin-bottom: 2px;">14" Infotainment</div>
-        <div style="color: rgba(14,14,14,0.5);">10-speaker JBL audio system</div>
-      </div>
-      <div style="background: var(--cream); border-radius: 8px; padding: 0.85rem 1rem; font-size: 13px;">
-        <div style="font-weight: 500; margin-bottom: 2px;">Toyota Safety Sense 3.0</div>
-        <div style="color: rgba(14,14,14,0.5);">Full driver assistance suite</div>
-      </div>
-    </div>
-    <div style="margin-top: 10px; background: var(--cream); border-radius: 8px; padding: 0.85rem 1rem; font-size: 13px;">
-      <div style="font-weight: 500; margin-bottom: 2px;">Dealer: Capistrano Valley Toyota — San Juan Capistrano, CA</div>
-      <div style="color: rgba(14,14,14,0.5);">Sales consultant: Brandon Rodriguez · (949) 373-9600</div>
-    </div>
-  </div>
-
   <!-- FINAL NOTE -->
-  <div class="section" style="border-bottom: none;">
-    <div class="section-number">Section 05</div>
+  <div class="section" style="border-bottom:none;">
+    <div class="section-number">Section 08</div>
     <div class="section-title">A note to my father</div>
     <div class="final-note">
       <div class="note-eyebrow">Personal commitment</div>
       <div class="note-title">This is a financially sound decision — and a responsible one.</div>
       <div class="note-body">
-        I've done the full analysis. The Tacoma isn't just what I want — it's what makes the most sense on paper. It depreciates less than the Lexus, costs less to own over five years, holds its value better than nearly every competitor, and was negotiated at a fair price with strong equity going in from the IS350 sale.<br><br>
-        I understand the weight of this commitment, and I'm not taking it lightly. I've thought through every number in this document — the monthly, the interest, the long-term equity, the insurance. This is the kind of financial thinking I want to apply to everything I do.
+        I've done the full analysis. The Tacoma isn't just what I want — it's what makes the most sense on paper. The IS350 has already cost $3,360 in tires alone in under 20,000 miles. It burns premium fuel at a V6 rate. It requires luxury brand maintenance at every visit. These aren't one-time costs — they compound every month.<br><br>
+        Switching to the Tacoma saves money on fuel, tires, insurance, and every service visit. When all costs are accounted for — not just the monthly payment — the total 5-year ownership cost is nearly the same between both vehicles. The Tacoma simply gives far more in return: more capability, more equity, better resale, and lower day-to-day costs going forward.<br><br>
+        I've thought through every line of this proposal. This is the kind of full-picture financial thinking I want to apply to every decision I make.
       </div>
       <div class="commitment">
-        <strong>My commitment:</strong> As soon as I secure employment, the car payments will be fully covered by me — independently. This is my responsibility, and I will own it the same way I intend to own the truck: completely and without hesitation. I appreciate your support while I'm finishing school, and I won't let you down.
+        <strong>My commitment:</strong> As soon as I secure employment, the car payments will be fully covered by me — independently, without exception. Every dollar of this loan becomes my responsibility the moment I start earning. I appreciate your support while I finish school, and I won't take it for granted or let you down. This truck is something I intend to earn.
       </div>
     </div>
   </div>
@@ -525,7 +386,7 @@
 </main>
 
 <footer>
-  Prepared May 2026 &nbsp;·&nbsp; All figures sourced from Capistrano Valley Toyota, iSeeCars, CarEdge &amp; Road &amp; Track &nbsp;·&nbsp; Soushia Dmoghadam
+  Prepared May 2026 &nbsp;·&nbsp; Figures sourced from Capistrano Valley Toyota, iSeeCars, CarEdge, Road & Track & EPA fueleconomy.gov &nbsp;·&nbsp; Soushia Dmoghadam
 </footer>
 
 </body>
